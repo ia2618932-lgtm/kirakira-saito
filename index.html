@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffb8df">
+  <title>きらきらメモ ✧ SHARED MEMO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./">♡ KIRAKIRA MEMO ♡</a><span class="top-tag">A LITTLE PLACE FOR EVERYONE</span></header>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">✧ your shared digital diary ✧</p>
+      <h1>みんなの<span>きらきら</span>メモ！</h1>
+      <p class="hero-copy">みんなの言葉が集まる、小さな場所。<br>好きなことを自由に書いてね ♡</p>
+      <div class="deco-line">｡ﾟ•┈୨♡୧┈•ﾟ｡</div>
+    </section>
+    <section class="setup-warning" id="setupWarning" hidden>
+      <b>あと少しで公開できるよ！</b><br>
+      <span>config.js に Supabase の URL と anon key を設定してね。手順は README.txt にあるよ。</span>
+    </section>
+    <section class="panel composer">
+      <div class="section-heading"><span class="heading-icon">✎</span><h2>NEW MEMO</h2><span class="heading-note">everyone can post!</span></div>
+      <label for="nickname">NAME / ニックネーム</label>
+      <input id="nickname" maxlength="24" placeholder="your name..." autocomplete="nickname">
+      <label for="memoText">MEMO / メッセージ</label>
+      <textarea id="memoText" rows="5" maxlength="2000" placeholder="みんなに伝えたいことを書いてね...♡"></textarea>
+      <div class="composer-bottom">
+        <label class="upload-label" for="imageInput">♡ 画像を添付 <input id="imageInput" type="file" accept="image/*"></label>
+        <span id="imageName" class="image-name">画像は1枚まで・8MB以下</span>
+        <button id="postButton" class="main-button">POST ✧</button>
+      </div>
+      <div id="previewWrap" class="preview-wrap" hidden><img id="imagePreview" alt="添付画像プレビュー"><button id="removeImage" class="remove-image" type="button">×</button></div>
+      <p class="privacy-note">投稿したメモは、サイトを見られる人なら誰でも閲覧できます。</p>
+    </section>
+    <section class="memo-area">
+      <div class="feed-heading"><div><p class="eyebrow">little moments collection</p><h2>みんなのメモ <span>♡</span></h2></div><span id="memoCount" class="count-pill">LOADING...</span></div>
+      <p id="status" class="status" aria-live="polite">メモを読み込み中...</p>
+      <div id="memoList" class="memo-list"></div>
+      <p id="emptyState" class="empty-state" hidden>✧ まだメモがないよ！<br>最初のひとことを書いてみてね ♡</p>
+    </section>
+    <footer>MADE WITH ♡ AND A LITTLE BIT OF PIXEL MAGIC <span>✧ 2026 ✧</span></footer>
+  </main>
+</body>
+</html>
